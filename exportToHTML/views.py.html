@@ -1,0 +1,107 @@
+<html>
+<head>
+<title>views.py</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #7a7e85;}
+.s4 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+views.py</font>
+</center></td></tr></table>
+<pre><span class="s0">from </span><span class="s1">django</span><span class="s2">.</span><span class="s1">shortcuts </span><span class="s0">import </span><span class="s1">render</span><span class="s2">, </span><span class="s1">redirect</span>
+<span class="s0">from </span><span class="s1">django</span><span class="s2">.</span><span class="s1">http </span><span class="s0">import </span><span class="s1">HttpResponse</span>
+<span class="s3"># Create your views here.</span>
+<span class="s0">from </span><span class="s2">.</span><span class="s1">models </span><span class="s0">import </span><span class="s1">Book</span><span class="s2">,</span><span class="s1">Author</span>
+<span class="s0">from </span><span class="s2">.</span><span class="s1">forms </span><span class="s0">import </span><span class="s1">AuthorForm</span><span class="s2">,</span><span class="s1">BookForm</span>
+
+<span class="s3"># def createBook(request):</span>
+<span class="s3">#     books=Book.objects.all()</span>
+<span class="s3">#</span>
+<span class="s3">#     if request.method=='POST':</span>
+<span class="s3">#         title=request.POST.get('title')</span>
+<span class="s3">#         price=request.POST.get('price')</span>
+<span class="s3">#</span>
+<span class="s3">#         book=Book(title=title,price=price)</span>
+<span class="s3">#         book.save()</span>
+<span class="s3">#     return render(request,'book.html',{'books':books})</span>
+<span class="s0">def </span><span class="s1">listBook</span><span class="s2">(</span><span class="s1">request</span><span class="s2">):</span>
+    <span class="s1">books</span><span class="s2">=</span><span class="s1">Book</span><span class="s2">.</span><span class="s1">objects</span><span class="s2">.</span><span class="s1">all</span><span class="s2">()</span>
+    <span class="s0">return </span><span class="s1">render</span><span class="s2">(</span><span class="s1">request</span><span class="s2">,</span><span class="s4">'listbook.html'</span><span class="s2">,{</span><span class="s4">'books'</span><span class="s2">:</span><span class="s1">books</span><span class="s2">})</span>
+
+<span class="s0">def </span><span class="s1">detailsview</span><span class="s2">(</span><span class="s1">request</span><span class="s2">,</span><span class="s1">book_id</span><span class="s2">):</span>
+    <span class="s1">book</span><span class="s2">=</span><span class="s1">Book</span><span class="s2">.</span><span class="s1">objects</span><span class="s2">.</span><span class="s1">get</span><span class="s2">(</span><span class="s1">id</span><span class="s2">=</span><span class="s1">book_id</span><span class="s2">)</span>
+    <span class="s0">return </span><span class="s1">render</span><span class="s2">(</span><span class="s1">request</span><span class="s2">,</span><span class="s4">'detailedview.html'</span><span class="s2">,{</span><span class="s4">'book'</span><span class="s2">:</span><span class="s1">book</span><span class="s2">})</span>
+
+<span class="s3"># def UpdateBook(request,book_id):</span>
+<span class="s3">#     book=Book.objects.get(id=book_id)</span>
+<span class="s3">#     if request.method=='POST':</span>
+<span class="s3">#         title=request.POST.get('title')</span>
+<span class="s3">#         price=request.POST.get('price')</span>
+<span class="s3">#         book.title=title</span>
+<span class="s3">#         book.price=price</span>
+<span class="s3">#         book.save()</span>
+<span class="s3">#         return redirect('/')</span>
+<span class="s3">#     return render(request,'update.html',{'book':book})</span>
+<span class="s0">def </span><span class="s1">delete</span><span class="s2">(</span><span class="s1">request</span><span class="s2">,</span><span class="s1">book_id</span><span class="s2">):</span>
+    <span class="s1">book</span><span class="s2">=</span><span class="s1">Book</span><span class="s2">.</span><span class="s1">objects</span><span class="s2">.</span><span class="s1">get</span><span class="s2">(</span><span class="s1">id</span><span class="s2">=</span><span class="s1">book_id</span><span class="s2">)</span>
+    <span class="s0">if </span><span class="s1">request</span><span class="s2">.</span><span class="s1">method</span><span class="s2">==</span><span class="s4">'POST'</span><span class="s2">:</span>
+        <span class="s1">book</span><span class="s2">.</span><span class="s1">delete</span><span class="s2">()</span>
+        <span class="s0">return </span><span class="s1">redirect</span><span class="s2">(</span><span class="s4">'/'</span><span class="s2">)</span>
+    <span class="s0">return </span><span class="s1">render</span><span class="s2">(</span><span class="s1">request</span><span class="s2">,</span><span class="s4">'delete.html'</span><span class="s2">,{</span><span class="s4">'book'</span><span class="s2">:</span><span class="s1">book</span><span class="s2">})</span>
+
+
+<span class="s0">def </span><span class="s1">createBook</span><span class="s2">(</span><span class="s1">request</span><span class="s2">):</span>
+    <span class="s1">books</span><span class="s2">=</span><span class="s1">Book</span><span class="s2">.</span><span class="s1">objects</span><span class="s2">.</span><span class="s1">all</span><span class="s2">()</span>
+    <span class="s0">if </span><span class="s1">request</span><span class="s2">.</span><span class="s1">method</span><span class="s2">==</span><span class="s4">&quot;POST&quot;</span><span class="s2">:</span>
+        <span class="s1">form</span><span class="s2">=</span><span class="s1">BookForm</span><span class="s2">(</span><span class="s1">request</span><span class="s2">.</span><span class="s1">POST</span><span class="s2">)</span>
+        <span class="s0">if </span><span class="s1">form</span><span class="s2">.</span><span class="s1">is_valid</span><span class="s2">():</span>
+            <span class="s1">form</span><span class="s2">.</span><span class="s1">save</span><span class="s2">()</span>
+            <span class="s0">return </span><span class="s1">redirect</span><span class="s2">(</span><span class="s4">'/'</span><span class="s2">)</span>
+    <span class="s0">else</span><span class="s2">:</span>
+        <span class="s1">form</span><span class="s2">=</span><span class="s1">BookForm</span><span class="s2">()</span>
+        <span class="s0">return </span><span class="s1">render</span><span class="s2">(</span><span class="s1">request</span><span class="s2">,</span><span class="s4">'book.html'</span><span class="s2">,{</span><span class="s4">'form'</span><span class="s2">:</span><span class="s1">form</span><span class="s2">,</span><span class="s4">'books'</span><span class="s2">:</span><span class="s1">books</span><span class="s2">})</span>
+
+<span class="s0">def </span><span class="s1">CreateAuthor</span><span class="s2">(</span><span class="s1">request</span><span class="s2">):</span>
+
+
+    <span class="s0">if </span><span class="s1">request</span><span class="s2">.</span><span class="s1">method</span><span class="s2">==</span><span class="s4">'POST'</span><span class="s2">:</span>
+        <span class="s1">form</span><span class="s2">=</span><span class="s1">AuthorForm</span><span class="s2">(</span><span class="s1">request</span><span class="s2">.</span><span class="s1">POST</span><span class="s2">)</span>
+        <span class="s0">if </span><span class="s1">form</span><span class="s2">.</span><span class="s1">is_valid</span><span class="s2">():</span>
+            <span class="s1">form</span><span class="s2">.</span><span class="s1">save</span><span class="s2">()</span>
+            <span class="s0">return </span><span class="s1">redirect</span><span class="s2">(</span><span class="s4">'/'</span><span class="s2">)</span>
+    <span class="s0">else</span><span class="s2">:</span>
+        <span class="s1">form</span><span class="s2">=</span><span class="s1">AuthorForm</span><span class="s2">()</span>
+    <span class="s0">return </span><span class="s1">render</span><span class="s2">(</span><span class="s1">request</span><span class="s2">,</span><span class="s4">'author.html'</span><span class="s2">,{</span><span class="s4">'form'</span><span class="s2">:</span><span class="s1">form</span><span class="s2">})</span>
+
+<span class="s0">def </span><span class="s1">UpdateBook</span><span class="s2">(</span><span class="s1">request</span><span class="s2">,</span><span class="s1">book_id</span><span class="s2">):</span>
+    <span class="s1">book</span><span class="s2">=</span><span class="s1">Book</span><span class="s2">.</span><span class="s1">objects</span><span class="s2">.</span><span class="s1">get</span><span class="s2">(</span><span class="s1">id</span><span class="s2">=</span><span class="s1">book_id</span><span class="s2">)</span>
+    <span class="s0">if </span><span class="s1">request</span><span class="s2">.</span><span class="s1">method </span><span class="s2">== </span><span class="s4">'POST'</span><span class="s2">:</span>
+        <span class="s1">form</span><span class="s2">=</span><span class="s1">BookForm</span><span class="s2">(</span><span class="s1">request</span><span class="s2">.</span><span class="s1">POST</span><span class="s2">,</span><span class="s1">instance</span><span class="s2">=</span><span class="s1">Book</span><span class="s2">)</span>
+        <span class="s0">if </span><span class="s1">form</span><span class="s2">.</span><span class="s1">is_valid</span><span class="s2">():</span>
+            <span class="s1">form</span><span class="s2">.</span><span class="s1">save</span><span class="s2">()</span>
+            <span class="s0">return </span><span class="s1">redirect</span><span class="s2">(</span><span class="s4">'/'</span><span class="s2">)</span>
+    <span class="s0">else</span><span class="s2">:</span>
+        <span class="s1">form</span><span class="s2">=</span><span class="s1">BookForm</span><span class="s2">(</span><span class="s1">instance</span><span class="s2">=</span><span class="s1">Book</span><span class="s2">)</span>
+    <span class="s0">return </span><span class="s1">render</span><span class="s2">(</span><span class="s1">request</span><span class="s2">,</span><span class="s4">'update.html'</span><span class="s2">,{</span><span class="s4">'form'</span><span class="s2">:</span><span class="s1">form</span><span class="s2">,</span><span class="s4">'book'</span><span class="s2">:</span><span class="s1">book</span><span class="s2">})</span>
+
+<span class="s3"># def UpdateAuthor(request,author_id):</span>
+<span class="s3">#     author=Author.objects.get(id=author_id)</span>
+<span class="s3">#     if request.method=='POST':</span>
+<span class="s3">#         form=AuthorForm(request.POST,instance=Author)</span>
+<span class="s3">#         if form.is_valid():</span>
+<span class="s3">#             form.save()</span>
+<span class="s3">#             return redirect('/')</span>
+<span class="s3">#     else:</span>
+<span class="s3">#         form=AuthorForm(instance=Author)</span>
+<span class="s3">#     return render(request,'author_update.html',{'form':form,'author':author})</span>
+</pre>
+</body>
+</html>

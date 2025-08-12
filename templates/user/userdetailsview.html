@@ -1,0 +1,49 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Title</title>-->
+<!--</head>-->
+<!--<body>-->
+<!--<div class="card" style="width:18rem">-->
+<!--    <img src="{{ book.image.url }}" class="card-img-top" alt="No image">-->
+<!--    <div class="card-body">-->
+<!--        <br>-->
+<!--        <p class="card-text">{{book.title}}</p>-->
+<!--        <p>{{book.price}}</p>-->
+<!--        <p>{{book.author}}</p>-->
+<!--    </div>-->
+<!--</div>-->
+<!--</body>-->
+<!--</html>-->
+
+<!DOCTYPE html>
+{% load static %}
+<!-- Coding By CodingNepal - www.codingnepalweb.com -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style1.css' %}">
+</head>
+<body><h2 style="position:absolute;top:50px;left:47%">Details page</h2>
+
+    <div class="card-list" style="position:absolute;left:37%;width:100vw">
+
+        <a href="#" class="card-item">
+            <img src="{{ book.image.url }}" alt="Card Image">
+
+            <h3> Title :{{book.title}}</h3>
+            <br>
+        <p>Price :{{book.price}}</p>
+            <br>
+        <p>Author name :{{book.author}}</p>
+        </a>
+
+    </div>
+</body>
+</html>

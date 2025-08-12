@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="{% static 'css/stylecart.css' %}">
+    <link href="//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+<script src="//netdna.bootstrapcdn.com/bootstrap/3.0.0/js/bootstrap.min.js"></script>
+<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+</head>
+<body>
+<!--{% if not cart_items %}-->
+
+<!--<p>Your cart is empty</p>-->
+
+<!--{% else %}-->
+<!--<table class="table">-->
+<!--  <thead>-->
+<!--    <tr>-->
+<!--      <th scope="col">#</th>-->
+<!--      <th scope="col">Book name</th>-->
+<!--      <th scope="col">Author</th>-->
+<!--      <th scope="col">Price</th>-->
+<!--    </tr>-->
+<!--  </thead>-->
+<!--  <tbody>-->
+<!--  {% for item in cart_items %}-->
+<!--    <tr>-->
+<!--      <th scope="row">1</th>-->
+<!--      <td>{{ item.book.title }}</td>-->
+<!--      <td>{{ item.book.author }}</td>-->
+<!--      <td>{{ item.book.price }}</td>-->
+<!--      <td><img src="{{ item.book.image.url }}"></td>-->
+
+<!--        <td> <a href="{% url 'remove_cart' item.id %}">Remove item</a></td>-->
+<!--        {% if item.quantity <= item.book.quantity %}-->
+<!--        <td> <a href="{% url 'decrease_quantity' item.id %}">+</a> </td>-->
+<!--        <td> <input type="number" name="quantity" value="{{ item.quantity }}">Quantity</td>-->
+
+<!--        <td> <a href="{% url 'increase_quantity' item.id %}">-</a></td>-->
+<!--      {% endif %}-->
+<!--    </tr>-->
+<!--  {% endfor %}-->
+<!--  </tbody>-->
+<!--</table>-->
+
+<!--{% endif %}-->
+
+
+
+
+ {% if not cart_items %}
+
+<p>Your cart is empty</p>
+
+{% else %}
+
+<div class="container">
+
+    <div style="margin-left:42%"><h2><strong>Shopping Cart</strong> </h2></div>
+    <div class="row">
+        <div class="col-sm-12 col-md-10 col-md-offset-1">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Quantity</th>
+                        <th class="text-center">Price</th>
+                        <th class="text-center">Total</th>
+                        <th> </th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                {% for item in cart_items %}
+
+                    <tr>
+                        <td class="col-sm-8 col-md-6">
+                        <div class="media">
+                            <a class="thumbnail pull-left" href="#"> <img class="media-object" src="{{ item.book.image.url }}" style="width: 72px; height: 72px;"> </a>
+                            <div class="media-body">
+                                <h4 class="media-heading"><a href="{% url 'userdetailsview' item.book.id %}">{{item.book.title}}</a></h4>
+                                <h5 class="media-heading"> by <a href="#">{{item.book.author}}</a></h5>
+                                <span>Status: </span><span class="text-success"><strong>In Stock</strong></span>
+                            </div>
+                        </div></td>
+                        <td class="col-sm-1 col-md-1" style="text-align: center">
+                            {% if item.quantity <= item.book.quantity %}
+                            <a href="{% url 'decrease_quantity' item.id %}">-</a>
+                        <input type="number"  name="quantity" class="form-control" id="exampleInputEmail1" value="{{ item.quantity }}">
+                                <a href="{% url 'increase_quantity' item.id %}">+</a>
+                        </td>
+                         {% endif %}
+
+                        <td class="col-sm-1 col-md-1 text-center"><strong>{{item.book.price}}</strong></td>
+                        <td class="col-sm-1 col-md-1 text-center"><strong></strong></td>
+
+                        <td class="col-sm-1 col-md-1">
+                        <button type="button" class="btn btn-danger">
+                            <span class="glyphicon glyphicon-remove"></span><a href="{% url 'remove_cart' item.id %}">Remove</a>
+                        </button></td>
+                    </tr>
+
+                {% endfor %}
+                    <tr>
+                        <td>   </td>
+                        <td>   </td>
+                        <td>   </td>
+                        <td><h5>total items</h5></td>
+                        <td class="text-right"><h5><strong>{{total_items}}</strong></h5></td>
+                    </tr>
+
+                    <tr>
+                        <td>   </td>
+                        <td>   </td>
+                        <td>   </td>
+                        <td><h3>Total</h3></td>
+                        <td class="text-right"><h3><strong>{{total_price}}</strong></h3></td>
+                    </tr>
+                    <tr>
+                        <td>   </td>
+                        <td>   </td>
+                        <td>   </td>
+                        <td>
+                        <button type="button" class="btn btn-default">
+                            <span class="glyphicon glyphicon-shopping-cart"></span> <a href="{% url 'listbook' %}">Continue Shopping</a>
+                        </button></td>
+                        <td>
+                            <form action="{% url 'create_checkout_session' %}" method="post">
+                                {% csrf_token %}
+                        <button  class="btn btn-success" id="checkout-button" type="submit">
+                            Checkout <span class="glyphicon glyphicon-play"></span>
+                        </button>
+                        </form></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+</body>
+</html>

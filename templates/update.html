@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<h1>Update detailes</h1>
+<form action="" method="post" enctype="multipart/form-data">
+
+    {% csrf_token %}
+    <label>Book Name {{ book.title }}</label>
+<!--    <input type="text" name="title" placeholder="enter name " value="{{ book.title }}">-->
+<!--    <label>Book Price</label>-->
+<!--        <input type="number" name="price" placeholder="enter price " value="{{ book.price }}">-->
+    {{ form.as_p }}
+
+    <input type="submit" value="update">
+</form>
+
+{% endblock %}

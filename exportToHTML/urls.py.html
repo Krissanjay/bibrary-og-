@@ -1,0 +1,34 @@
+<html>
+<head>
+<title>urls.py</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+urls.py</font>
+</center></td></tr></table>
+<pre><span class="s0">from </span><span class="s1">django</span><span class="s2">.</span><span class="s1">contrib </span><span class="s0">import </span><span class="s1">admin</span>
+<span class="s0">from </span><span class="s1">django</span><span class="s2">.</span><span class="s1">urls </span><span class="s0">import </span><span class="s1">path</span><span class="s2">, </span><span class="s1">include</span>
+<span class="s0">from </span><span class="s2">. </span><span class="s0">import </span><span class="s1">views</span>
+
+<span class="s1">urlpatterns </span><span class="s2">= [</span>
+    <span class="s1">path</span><span class="s2">(</span><span class="s3">&quot;&quot;</span><span class="s2">,</span><span class="s1">views</span><span class="s2">.</span><span class="s1">createBook</span><span class="s2">),</span>
+    <span class="s1">path</span><span class="s2">(</span><span class="s3">&quot;author/&quot;</span><span class="s2">,</span><span class="s1">views</span><span class="s2">.</span><span class="s1">CreateAuthor</span><span class="s2">,</span><span class="s1">name</span><span class="s2">=</span><span class="s3">'author'</span><span class="s2">),</span>
+    <span class="s1">path</span><span class="s2">(</span><span class="s3">'listview'</span><span class="s2">,</span><span class="s1">views</span><span class="s2">.</span><span class="s1">listBook</span><span class="s2">),</span>
+    <span class="s1">path</span><span class="s2">(</span><span class="s3">'detailedview/&lt;int:book_id&gt;/'</span><span class="s2">,</span><span class="s1">views</span><span class="s2">.</span><span class="s1">detailsview</span><span class="s2">,</span><span class="s1">name</span><span class="s2">=</span><span class="s3">'details'</span><span class="s2">),</span>
+    <span class="s1">path</span><span class="s2">(</span><span class="s3">'update/&lt;int:book_id&gt;/'</span><span class="s2">,</span><span class="s1">views</span><span class="s2">.</span><span class="s1">UpdateBook</span><span class="s2">,</span><span class="s1">name</span><span class="s2">=</span><span class="s3">'update'</span><span class="s2">),</span>
+    <span class="s1">path</span><span class="s2">(</span><span class="s3">'delete/&lt;int:book_id&gt;'</span><span class="s2">,</span><span class="s1">views</span><span class="s2">.</span><span class="s1">delete</span><span class="s2">,</span><span class="s1">name</span><span class="s2">=</span><span class="s3">'delete'</span><span class="s2">),</span>
+    <span class="s4"># path('update_author/&lt;int:author_id&gt;',views.UpdateAuthor,name='update_author')</span>
+
+<span class="s2">]</span></pre>
+</body>
+</html>
